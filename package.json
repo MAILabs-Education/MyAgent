@@ -1,0 +1,39 @@
+{
+  "name": "myagent-orbit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.8 <27"
+  },
+  "scripts": {
+    "dev": "vite build && tsx src/server/index.ts",
+    "start": "tsx src/server/index.ts",
+    "build": "tsc --noEmit && vite build",
+    "test": "tsx --test tests/*.test.ts",
+    "test:ui": "playwright test"
+  },
+  "dependencies": {
+    "@fastify/multipart": "10.1.9",
+    "@fastify/static": "11.0.0",
+    "@langchain/core": "1.5.2",
+    "@langchain/langgraph": "1.7.7",
+    "fastify": "5.12.8",
+    "jose": "6.2.19",
+    "openai": "7.71.0",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "tsx": "4.23.15",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}
