@@ -106,3 +106,35 @@ test("keeps chat history and run events scoped to the signed-in account", async 
   assert.equal((await app.inject({ method: "GET", url: `/api/chats/${id}`, headers: foreign })).statusCode, 404);
   assert.equal((await app.inject({ method: "GET", url: `/api/runs/${runId}/events`, headers: foreign })).statusCode, 404);
 });
+
+test("restores history and completed output after closing the server", async () => {
+  const parent = await mkdtemp(join(tmpdir(), "orbit-restart-"));
+  const headers = { host: "127.0.0.1:4173", origin: "http://127.0.0.1:4173" };
+  const makeApp = () => buildApp({
+    dataDir: parent,
+    assetsDir: false,
+    installAuth: async () => ({
+      requireAccount: async () => ({ id: "local-test", accessToken: "test-token" }),
+    }),
+    generate: async () => ({ text: "Persistent answer", sources: [] }),
+  });
+  let app = await makeApp();
+  try {
+    const { id } = (await app.inject({ method: "POST", url: "/api/chats", headers })).json<ChatDetail>();
+    const { runId } = (await app.inject({
+      method: "POST", url: `/api/chats/${id}/runs`, headers,
+      payload: { requestId: randomUUID(), prompt: "Remember the answer", model: "test", web: false },
+    })).json<{ runId: string }>();
+    await app.inject({ method: "GET", headers, url: `/api/runs/${runId}/events` });
+    await app.close();
+
+    app = await makeApp();
+    const reloaded = (await app.inject({ method: "GET", headers, url: `/api/chats/${id}` })).json<ChatDetail>();
+    assert.equal(reloaded.title, "Remember the answer");
+    assert.equal(reloaded.messages.at(-1)?.text, "Persistent answer");
+    assert.equal(reloaded.messages.at(-1)?.status, "completed");
+  } finally {
+    await app.close();
+    await rm(parent, { recursive: true, force: true });
+  }
+});
