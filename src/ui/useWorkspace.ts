@@ -300,6 +300,8 @@ export function useWorkspace() {
       setModels([])
       setLastStatus(undefined)
       localStorage.removeItem(rememberedChat)
+      setSession(undefined)
+
       await loadSession()
       if (!revoked) {
         setNotice({ text: 'Вы вышли из Orbit. Отзыв доступа не подтверждён. Его можно отключить в настройках ChatGPT.', tone: 'error', usage: true })

@@ -82,13 +82,13 @@ function SignIn({ workspace }: { workspace: Workspace }) {
             : !session
               ? <button className="primary-button" type="button" onClick={() => void loadSession()}>Повторить подключение</button>
               : <>
-                <button className="sign-in-button" data-oai-siwc-button="" type="button" onClick={() => void signIn(undefined, true)} disabled={pending === 'auth'}>
+                <button className="sign-in-button" data-oai-siwc-button="" type="button" onClick={() => void signIn(undefined, session.authenticated && !session.planEnabled ? true : undefined)} disabled={pending === 'auth'}>
                   Continue with ChatGPT<span aria-hidden="true" className="continue-arrow">↗</span>
                 </button>
                 {session.savedAccounts?.length ? (
                   <div className="saved-accounts" aria-label="Сохранённые аккаунты">
                     {session.savedAccounts.map(account => (
-                      <button key={account.id} className="plain-button" type="button" disabled={pending === 'auth'} onClick={() => void signIn(account.id, true)}>
+                      <button key={account.id} className="plain-button" data-oai-siwc-button="" type="button" disabled={pending === 'auth'} onClick={() => void signIn(account.id, session.authenticated && !session.planEnabled ? true : undefined)}>
                         {account.email ?? account.name ?? 'ChatGPT'} <span aria-hidden="true">↗</span>
                       </button>
                     ))}
@@ -269,6 +269,8 @@ function ChatView({ workspace }: { workspace: Workspace }) {
                       ? <MessageContent message={message} showDocument={setPreview} />
                       : <p className="user-text">{message.text}</p>}
                     {message.status === 'cancelled' && <p className="message-status">Ответ остановлен</p>}
+                    {message.status === 'failed' && !message.text && <p className="message-status">Ответ прерван</p>}
+
                   </div>
                 </article>
               ))}
@@ -294,7 +296,7 @@ function ChatView({ workspace }: { workspace: Workspace }) {
               aria-label="Сообщение"
               placeholder="Напишите сообщение…"
               value={draft}
-              maxLength={12000}
+              maxLength={20000}
               rows={2}
               onChange={event => setDraft(event.target.value)}
               onKeyDown={event => {
