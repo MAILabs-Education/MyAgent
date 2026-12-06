@@ -227,3 +227,5 @@ coverage/
 *.sqlite
 *.sqlite-*
 .DS_Store
+/dist-desktop/
+/release-desktop/

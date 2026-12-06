@@ -1,0 +1,152 @@
+.chat-history-sidebar {
+  grid-area: history;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  background: var(--rail);
+  border-inline-end: 1px solid var(--quiet-border);
+}
+.chat-history-sidebar[hidden] { display: none; }
+.chat-history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 50px;
+  padding: 8px 11px 4px 16px;
+}
+.chat-history-header h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 680;
+  letter-spacing: -.015em;
+}
+.chat-history-close, .chat-history-pin {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 30px;
+  min-height: 30px;
+  padding: 0;
+  color: var(--muted);
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  font-size: 11px;
+  line-height: 1;
+}
+.chat-history-close:hover, .chat-history-pin:hover:not(:disabled) {
+  color: var(--accent);
+  background: var(--raised);
+}
+.chat-history-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 35px;
+  margin: 4px 11px 8px;
+  padding: 0 8px;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.chat-history-search:focus-within { border-color: var(--accent); }
+.chat-history-search-mark { color: var(--accent); font-size: 11px; }
+.chat-history-search input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 5px 0;
+  color: var(--ink);
+  caret-color: var(--accent);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 12px;
+}
+.chat-history-search input:focus-visible { outline: none; }
+.chat-history-list {
+  min-height: 0;
+  overflow: auto;
+  padding: 2px 8px 16px;
+  scrollbar-color: var(--border) transparent;
+  scrollbar-width: thin;
+}
+.chat-history-group { margin: 0 0 7px; }
+.chat-history-group + .chat-history-group {
+  border-top: 1px solid var(--quiet-border);
+  padding-top: 5px;
+}
+.chat-history-group-heading { margin: 0 0 2px; font-size: 11px; font-weight: 650; color: var(--muted); }
+.chat-history-group-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 30px;
+  border: 0;
+  border-radius: 5px;
+  padding: 4px 7px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.chat-history-group-toggle:hover { color: var(--ink); background: var(--raised); }
+.chat-history-disclosure { flex: 0 0 9px; color: var(--accent); text-align: center; }
+.chat-history-group-label, .chat-history-title {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chat-history-group-heading > .chat-history-group-label { display: block; padding: 5px 8px; }
+.chat-history-rows { list-style: none; }
+.chat-history-rows[hidden] { display: none; }
+.chat-history-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content auto;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 33px;
+  border-radius: 6px;
+}
+.chat-history-row:hover { background: var(--raised); }
+.chat-history-row[data-current] { background: var(--accent-low); }
+.chat-history-open {
+  grid-column: 1;
+  min-width: 0;
+  min-height: 33px;
+  padding: 5px 2px 5px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font-size: 12px;
+}
+.chat-history-open:focus-visible, .chat-history-group-toggle:focus-visible, .chat-history-pin:focus-visible {
+  outline-offset: -2px;
+}
+.chat-history-open[aria-current] { color: var(--accent); font-weight: 650; }
+.chat-history-title { display: block; }
+.chat-history-date {
+  grid-column: 2;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.chat-history-pin { grid-column: 3; margin-right: 1px; }
+.chat-history-pin[data-pinned] { color: var(--accent); }
+.chat-history-empty {
+  margin: 9px 8px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}

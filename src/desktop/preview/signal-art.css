@@ -1,0 +1,13 @@
+.signal[data-art], .signal.signal-compact[data-art] { container-type: size; }
+.signal[data-art] .signal-field {
+  /* Fit the full monospace grid with space around the moving artwork. */
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: min(16px, calc(87cqi / var(--signal-art-columns) / .64), calc(88cqh / var(--signal-art-rows) / 1.06));
+  font-weight: 500;
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  line-height: 1.06;
+}
+.signal[data-art][data-phase="thinking"] { border-color: var(--border); }
+.signal[data-art][data-phase="tool"] { border-color: color-mix(in srgb, var(--accent) 65%, var(--border)); }
+.signal[data-art][data-phase="writing"] { border-color: color-mix(in srgb, var(--accent) 38%, var(--border)); }

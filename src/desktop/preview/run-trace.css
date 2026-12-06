@@ -1,0 +1,68 @@
+.trace-panel .trace-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 3px 7px;
+}
+.trace-heading h3 {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.trace-heading h3:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+.trace-panel .trace-count { display: flex; align-items: baseline; gap: 4px; padding: 0; color: var(--muted); font-size: 11px; }
+.trace-panel .trace-count strong { color: var(--accent); font-size: inherit; }
+.trace-panel .trace-return { margin: 0 0 6px; font-size: 11px; }
+
+.trace-panel .trace-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  min-height: 31px;
+  margin: 0 0 10px;
+  padding: 3px 6px;
+  background: var(--well);
+  border-radius: 6px;
+  color: var(--accent);
+  font-size: 10px;
+}
+.trace-panel .trace-link { display: inline-flex; align-items: center; white-space: nowrap; }
+.trace-panel .trace-wire { color: var(--muted); }
+.trace-panel .trace-marker {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0 2px;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+}
+.trace-panel .trace-marker:hover { background: var(--raised); }
+.trace-panel .trace-route-status { margin-left: 6px; color: var(--muted); white-space: normal; }
+.trace-panel .trace-stage.failed, .trace-panel .glyph-status.failed { color: var(--error); }
+.trace-panel .trace-stage.running { color: var(--ink); }
+.trace-panel .glyph-status { color: var(--accent); }
+
+.trace-panel .trace-list { margin: 0; padding: 0; list-style: none; }
+.trace-panel .trace-list li { border-top: 1px solid var(--quiet-border); padding: 7px 2px; }
+.trace-panel .trace-list summary {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--ink);
+  min-height: 26px;
+  font: 12px/1.5 "SF Mono", Menlo, monospace;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.trace-panel .trace-list summary::-webkit-details-marker { display: none; }
+.trace-toggle { color: var(--muted); }
+.trace-toggle span:last-child, details[open] > summary .trace-toggle span:first-child { display: none; }
+details[open] > summary .trace-toggle span:last-child { display: inline; }
+.trace-panel .trace-list p { margin: 4px 0 3px 14px; color: var(--muted); font-size: min(.9em, 14px); }
+.trace-panel .trace-list small { margin-left: 14px; font-size: 11px; }
